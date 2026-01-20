@@ -1,0 +1,16 @@
+# User's personal bookmarks file
+bookmarks.json
+
+# Backup files
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo

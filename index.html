@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Bookmark Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #7b8ff7;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e5e7eb;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .bookmark-display {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .controls {
+            margin-bottom: 30px;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #374151;
+            border-radius: 5px;
+            font-size: 14px;
+            background: #1f2937;
+            color: #e5e7eb;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #7b8ff7;
+        }
+
+        .bookmark-card {
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #7b8ff7;
+            min-height: 200px;
+        }
+
+        .bookmark-card.empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+        }
+
+        .bookmark-domain {
+            font-size: 12px;
+            color: #7b8ff7;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .bookmark-title {
+            font-size: 20px;
+            color: #e5e7eb;
+            margin-bottom: 15px;
+            font-weight: 500;
+            word-wrap: break-word;
+        }
+
+        .bookmark-url {
+            font-size: 14px;
+            color: #7b8ff7;
+            text-decoration: none;
+            word-break: break-all;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .bookmark-url:hover {
+            text-decoration: underline;
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, #7b8ff7 0%, #9333ea 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .next-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(123, 143, 247, 0.3);
+        }
+
+        .next-button:active {
+            transform: translateY(0);
+        }
+
+        .sidebar {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 16px;
+            color: #e5e7eb;
+            margin-bottom: 15px;
+        }
+
+        .domain-list {
+            list-style: none;
+        }
+
+        .domain-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1f2937;
+            font-size: 14px;
+        }
+
+        .domain-item:last-child {
+            border-bottom: none;
+        }
+
+        .domain-name {
+            color: #9ca3af;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+
+        .domain-count {
+            color: #7b8ff7;
+            font-weight: 600;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="loading" id="loading">Loading your bookmarks...</div>
+
+        <div id="app" style="display: none;">
+            <header>
+                <h1>🔖 Random Bookmark Viewer</h1>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Bookmarks</span>
+                        <span class="stat-value" id="totalBookmarks">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Unique Domains</span>
+                        <span class="stat-value" id="uniqueDomains">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Filtered Count</span>
+                        <span class="stat-value" id="filteredCount">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <div class="bookmark-display">
+                    <div class="controls">
+                        <div class="filter-group">
+                            <label for="domainFilter">Filter by Domain</label>
+                            <select id="domainFilter">
+                                <option value="">All Domains</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bookmark-card" id="bookmarkCard">
+                        <div class="empty">Click "Next Random" to start!</div>
+                    </div>
+
+                    <button class="next-button" id="nextButton">Next Random Bookmark</button>
+                </div>
+
+                <aside class="sidebar">
+                    <h2>Top Domains</h2>
+                    <ul class="domain-list" id="topDomains"></ul>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allBookmarks = [];
+        let filteredBookmarks = [];
+        let domainCounts = {};
+        let currentBookmark = null;
+
+        // Parse bookmarks JSON and flatten structure
+        function parseBookmarks(node, bookmarks = []) {
+            if (node.type === 'url' && node.url) {
+                const url = node.url;
+                const domain = extractDomain(url);
+                bookmarks.push({
+                    name: node.name || 'Untitled',
+                    url: url,
+                    domain: domain
+                });
+            }
+
+            if (node.children) {
+                node.children.forEach(child => parseBookmarks(child, bookmarks));
+            }
+
+            return bookmarks;
+        }
+
+        // Extract domain from URL
+        function extractDomain(url) {
+            try {
+                const urlObj = new URL(url);
+                return urlObj.hostname;
+            } catch (e) {
+                return 'unknown';
+            }
+        }
+
+        // Count domains
+        function countDomains(bookmarks) {
+            const counts = {};
+            bookmarks.forEach(bookmark => {
+                counts[bookmark.domain] = (counts[bookmark.domain] || 0) + 1;
+            });
+            return counts;
+        }
+
+        // Get random bookmark from filtered list
+        function getRandomBookmark() {
+            if (filteredBookmarks.length === 0) return null;
+            const randomIndex = Math.floor(Math.random() * filteredBookmarks.length);
+            return filteredBookmarks[randomIndex];
+        }
+
+        // Display bookmark
+        function displayBookmark(bookmark) {
+            const card = document.getElementById('bookmarkCard');
+
+            if (!bookmark) {
+                card.className = 'bookmark-card empty';
+                card.innerHTML = '<div class="empty">No bookmarks found for this filter</div>';
+                return;
+            }
+
+            card.className = 'bookmark-card';
+            card.innerHTML = `
+                <div class="bookmark-domain">${bookmark.domain}</div>
+                <div class="bookmark-title">${bookmark.name || 'Untitled'}</div>
+                <a href="${bookmark.url}" class="bookmark-url" target="_blank" rel="noopener noreferrer">${bookmark.url}</a>
+            `;
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalBookmarks').textContent = allBookmarks.length;
+            document.getElementById('uniqueDomains').textContent = Object.keys(domainCounts).length;
+            document.getElementById('filteredCount').textContent = filteredBookmarks.length;
+        }
+
+        // Update top domains list
+        function updateTopDomains() {
+            const topDomainsList = document.getElementById('topDomains');
+            const sortedDomains = Object.entries(domainCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 15);
+
+            topDomainsList.innerHTML = sortedDomains.map(([domain, count]) => `
+                <li class="domain-item">
+                    <span class="domain-name" title="${domain}">${domain}</span>
+                    <span class="domain-count">${count}</span>
+                </li>
+            `).join('');
+        }
+
+        // Populate domain filter dropdown
+        function populateDomainFilter() {
+            const select = document.getElementById('domainFilter');
+            const sortedDomains = Object.entries(domainCounts)
+                .sort((a, b) => b[1] - a[1]);
+
+            sortedDomains.forEach(([domain, count]) => {
+                const option = document.createElement('option');
+                option.value = domain;
+                option.textContent = `${domain} (${count})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Apply domain filter
+        function applyFilter() {
+            const filterValue = document.getElementById('domainFilter').value;
+
+            if (filterValue === '') {
+                filteredBookmarks = [...allBookmarks];
+            } else {
+                filteredBookmarks = allBookmarks.filter(b => b.domain === filterValue);
+            }
+
+            updateStats();
+            currentBookmark = getRandomBookmark();
+            displayBookmark(currentBookmark);
+        }
+
+        // Load and parse bookmarks
+        async function loadBookmarks() {
+            try {
+                const response = await fetch('bookmarks.json');
+                const data = await response.json();
+
+                // Parse all bookmarks from the roots
+                if (data.roots) {
+                    Object.values(data.roots).forEach(root => {
+                        parseBookmarks(root, allBookmarks);
+                    });
+                }
+
+                // Calculate domain counts
+                domainCounts = countDomains(allBookmarks);
+
+                // Initialize filtered bookmarks
+                filteredBookmarks = [...allBookmarks];
+
+                // Update UI
+                updateStats();
+                updateTopDomains();
+                populateDomainFilter();
+
+                // Show app, hide loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+
+            } catch (error) {
+                document.getElementById('loading').textContent = 'Error loading bookmarks: ' + error.message;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('nextButton').addEventListener('click', () => {
+            currentBookmark = getRandomBookmark();
+            displayBookmark(currentBookmark);
+        });
+
+        document.getElementById('domainFilter').addEventListener('change', applyFilter);
+
+        // Initialize
+        loadBookmarks();
+    </script>
+</body>
+</html>

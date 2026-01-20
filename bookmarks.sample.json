@@ -1,0 +1,151 @@
+{
+   "checksum": "sample",
+   "roots": {
+      "bookmark_bar": {
+         "children": [
+            {
+               "date_added": "13387411193000000",
+               "guid": "sample-1",
+               "id": "1",
+               "name": "GitHub",
+               "type": "url",
+               "url": "https://github.com"
+            },
+            {
+               "date_added": "13387411194000000",
+               "guid": "sample-2",
+               "id": "2",
+               "name": "Stack Overflow",
+               "type": "url",
+               "url": "https://stackoverflow.com"
+            },
+            {
+               "date_added": "13387411195000000",
+               "guid": "sample-3",
+               "id": "3",
+               "name": "MDN Web Docs",
+               "type": "url",
+               "url": "https://developer.mozilla.org"
+            },
+            {
+               "date_added": "13387411196000000",
+               "guid": "sample-4",
+               "id": "4",
+               "name": "YouTube",
+               "type": "url",
+               "url": "https://www.youtube.com"
+            },
+            {
+               "date_added": "13387411197000000",
+               "guid": "sample-5",
+               "id": "5",
+               "name": "Reddit",
+               "type": "url",
+               "url": "https://www.reddit.com"
+            },
+            {
+               "date_added": "13387411198000000",
+               "guid": "sample-6",
+               "id": "6",
+               "name": "Hacker News",
+               "type": "url",
+               "url": "https://news.ycombinator.com"
+            },
+            {
+               "date_added": "13387411199000000",
+               "guid": "sample-7",
+               "id": "7",
+               "name": "CSS Tricks",
+               "type": "url",
+               "url": "https://css-tricks.com"
+            },
+            {
+               "date_added": "13387411200000000",
+               "guid": "sample-8",
+               "id": "8",
+               "name": "FreeCodeCamp",
+               "type": "url",
+               "url": "https://www.freecodecamp.org"
+            },
+            {
+               "date_added": "13387411201000000",
+               "guid": "sample-9",
+               "id": "9",
+               "name": "Dev.to",
+               "type": "url",
+               "url": "https://dev.to"
+            },
+            {
+               "date_added": "13387411202000000",
+               "guid": "sample-10",
+               "id": "10",
+               "name": "Codepen",
+               "type": "url",
+               "url": "https://codepen.io"
+            },
+            {
+               "date_added": "13387411203000000",
+               "guid": "sample-11",
+               "id": "11",
+               "name": "JavaScript Info",
+               "type": "url",
+               "url": "https://javascript.info"
+            },
+            {
+               "date_added": "13387411204000000",
+               "guid": "sample-12",
+               "id": "12",
+               "name": "W3Schools",
+               "type": "url",
+               "url": "https://www.w3schools.com"
+            },
+            {
+               "date_added": "13387411205000000",
+               "guid": "sample-13",
+               "id": "13",
+               "name": "GitHub Trending",
+               "type": "url",
+               "url": "https://github.com/trending"
+            },
+            {
+               "date_added": "13387411206000000",
+               "guid": "sample-14",
+               "id": "14",
+               "name": "Node.js Docs",
+               "type": "url",
+               "url": "https://nodejs.org/docs"
+            },
+            {
+               "date_added": "13387411207000000",
+               "guid": "sample-15",
+               "id": "15",
+               "name": "React Documentation",
+               "type": "url",
+               "url": "https://react.dev"
+            }
+         ],
+         "date_added": "13387411100000000",
+         "guid": "sample-bar",
+         "id": "100",
+         "name": "Bookmarks bar",
+         "type": "folder"
+      },
+      "other": {
+         "children": [],
+         "date_added": "13387411100000000",
+         "guid": "sample-other",
+         "id": "101",
+         "name": "Other bookmarks",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [],
+         "date_added": "13387411100000000",
+         "guid": "sample-synced",
+         "id": "102",
+         "name": "Mobile bookmarks",
+         "type": "folder"
+      }
+   },
+   "version": 1
+}
