@@ -35,9 +35,28 @@ cp ~/.config/chromium/Default/Bookmarks bookmarks.json
 cp bookmarks.sample.json bookmarks.json
 ```
 
-### 2. Open in Browser
+### 2. Start a Local HTTP Server
 
-Double-click `index.html` or open it with your browser. No server needed.
+Due to browser security restrictions (CORS), you need to serve the files over HTTP:
+
+**Python (most common):**
+```bash
+python3 -m http.server 8000
+```
+
+**Node.js:**
+```bash
+npx http-server -p 8000
+```
+
+**PHP:**
+```bash
+php -S localhost:8000
+```
+
+### 3. Open in Browser
+
+Navigate to `http://localhost:8000` in your browser.
 
 ## Usage
 
